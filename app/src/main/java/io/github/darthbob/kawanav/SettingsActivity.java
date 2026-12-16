@@ -529,7 +529,7 @@ public class SettingsActivity extends KawaActivity {
         TextView t = note(MainActivity.RIDING_NOTICE + "\n\n" + MainActivity.AFFILIATION_NOTICE
                 + "\n\nRoad data © OpenStreetMap contributors, available under the Open Database License (ODbL), "
                 + "downloaded from Geofabrik."
-                + "\n\nANav by ASAP. Credits: ASAP Aitomations."
+                + "\n\nANav by ASAP. Credits: ASAP Automations."
                 + "\n\nBased on KawaNav © 2026 Darthbob and jackyes, modified in December 2026. Free software "
                 + "under the GNU General Public License v3, without any warranty. Source code: "
                 + "github.com/pradeepmilly/kawa-nav/tree/anav"
