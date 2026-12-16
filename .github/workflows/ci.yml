@@ -46,6 +46,18 @@ jobs:
       - name: Build, test and lint
         run: gradle assembleDebug assembleRelease testDebugUnitTest lintDebug
 
+      - name: Print lint errors
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          import glob, xml.etree.ElementTree as E
+          for f in glob.glob('app/build/**/lint-results*.xml', recursive=True):
+              for i in E.parse(f).getroot().iter('issue'):
+                  if i.get('severity') in ('Error', 'Fatal'):
+                      l = i.find('location')
+                      print(i.get('id'), l.get('file').split('/app/')[-1], l.get('line'), i.get('message'))
+          PY
+
       - name: Upload debug APK
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
