@@ -13,8 +13,8 @@ android {
     compileSdk 36
 
     defaultConfig {
-        applicationId 'io.github.darthbob.kawanav'
-        minSdk 33
+        applicationId 'io.github.darthbob.kawanav.anav'
+        minSdk 31
         targetSdk 36
         versionCode 26
         versionName '1.2.5'

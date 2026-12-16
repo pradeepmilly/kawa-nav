@@ -696,7 +696,7 @@ public class RideTest {
         r.summarize(ride100());
         String gpx = RideExport.gpx(r, ride100());
         assertTrue(gpx.startsWith("<?xml version=\"1.0\" encoding=\"UTF-8\"?>"));
-        assertTrue(gpx.contains("<gpx version=\"1.1\" creator=\"KawaNav\""));
+        assertTrue(gpx.contains("<gpx version=\"1.1\" creator=\"ANav\""));
         assertTrue(gpx.contains("Giro &amp; prova &lt;test&gt;"));
         assertEquals(100, gpx.split("<trkpt").length - 1);
         assertTrue(gpx.contains("<kawanav:rpm>4000</kawanav:rpm>"));

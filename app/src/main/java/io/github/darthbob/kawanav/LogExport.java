@@ -38,7 +38,7 @@ public final class LogExport {
             if (f.exists() && copy(c, f, stamp + "-" + name + ".txt")) n++;
         }
         if (capture) n += exportCapture(c, stamp);
-        Logger.log("Exported " + n + " files to Download/KawaNav");
+        Logger.log("Exported " + n + " files to Download/ANav");
         return n;
     }
 
@@ -64,7 +64,7 @@ public final class LogExport {
         ContentValues v = new ContentValues();
         v.put(MediaStore.Downloads.DISPLAY_NAME, name);
         v.put(MediaStore.Downloads.MIME_TYPE, name.endsWith(".png") ? "image/png" : "text/plain");
-        v.put(MediaStore.Downloads.RELATIVE_PATH, "Download/KawaNav");
+        v.put(MediaStore.Downloads.RELATIVE_PATH, "Download/ANav");
         Uri uri = cr.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
         if (uri == null) return false;
         try (OutputStream out = cr.openOutputStream(uri)) {

@@ -55,6 +55,8 @@ public final class Updater {
 
     /** The newest release if it is newer than this app, else null (network: not on the main thread). */
     public static Release check() throws Exception {
+        // ANav: never offer the upstream KawaNav releases as updates
+        if (BuildConfig.APPLICATION_ID.endsWith(".anav")) return null;
         JSONObject latest = new JSONObject(get(LATEST_URL));
         String version = latest.getString("tag_name").replaceFirst("^v", "");
         if (compare(version, BuildConfig.VERSION_NAME) <= 0) return null;
@@ -156,7 +158,7 @@ public final class Updater {
         public void onReceive(Context c, Intent i) {
             int status = i.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
             if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
-                Intent confirm = i.getParcelableExtra(Intent.EXTRA_INTENT, Intent.class);
+                Intent confirm = Compat.parcelable(i, Intent.EXTRA_INTENT, Intent.class);
                 if (confirm != null) c.startActivity(confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
                 return;
             }

@@ -236,7 +236,7 @@ public final class NotifCapture {
                         .format(new java.util.Date()) + ".txt";
                 out = new java.io.BufferedWriter(new FileWriter(new File(d, name)));
                 written = 0;
-                out.write("KawaNav " + BuildConfig.VERSION_NAME + " notification capture, "
+                out.write("ANav " + BuildConfig.VERSION_NAME + " notification capture, "
                         + (allApps(appContext) ? "every app" : "Waze and the shell") + "\n"
                         + "Each block is one notification the first time it appears or when it changes;"
                         + " icons are in icons/<hash>.png.\n"

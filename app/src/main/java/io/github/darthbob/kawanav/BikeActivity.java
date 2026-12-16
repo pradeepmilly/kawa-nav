@@ -561,7 +561,7 @@ public class BikeActivity extends KawaActivity {
         new android.app.AlertDialog.Builder(this)
                 .setTitle("Send settings to the bike?")
                 .setMessage("All of these go to the bike in one write:\n\n" + lines + "\n\nThe bike must stand "
-                        + "still, be in neutral and have the throttle closed. KawaNav re-checks this before "
+                        + "still, be in neutral and have the throttle closed. ANav re-checks this before "
                         + "sending and reads the settings back afterwards.")
                 .setPositiveButton("Send", (d, w) -> {
                     prefs.edit().putString(Hub.KEY_SETTINGS_NAME, name).apply();
@@ -785,7 +785,7 @@ public class BikeActivity extends KawaActivity {
                     SettingsWrite.lampStatusNames(caps.shiftLampMode)[Math.max(0,
                             Math.min(b.general.shiftLampStatus, SettingsWrite.lampStatusNames(caps.shiftLampMode).length - 1))],
                     b.general.shiftLampRpm())
-                    : "Not read yet: switch the ignition on with KawaNav running";
+                    : "Not read yet: switch the ignition on with ANav running";
             lampStatusText.setText(SettingsWrite.status(BridgeService.settingsJob, BridgeService.lampOutcome,
                     now - BridgeService.lampOutcomeAt, onDash));
         }
@@ -835,7 +835,7 @@ public class BikeActivity extends KawaActivity {
         valueViews.clear();
         if (rows.isEmpty()) {
             sections.addView(emptyState("No values yet",
-                    "Start KawaNav and switch on the ignition: the bike sends its values once connected."));
+                    "Start ANav and switch on the ignition: the bike sends its values once connected."));
             return;
         }
         String section = null;

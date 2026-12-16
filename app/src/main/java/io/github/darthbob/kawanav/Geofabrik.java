@@ -29,7 +29,7 @@ public final class Geofabrik {
 
     private static final String INDEX_URL = "https://download.geofabrik.de/index-v1-nogeom.json";
     private static final long INDEX_MAX_AGE_MS = 7L * 24 * 3600 * 1000;
-    private static final String USER_AGENT = "KawaNav/0.1 (personal motorcycle curve display)";
+    private static final String USER_AGENT = "ANav/0.1 (personal motorcycle curve display)";
 
     public static final class Region {
         public final String id, name, parentName, pbfUrl;

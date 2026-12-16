@@ -251,7 +251,7 @@ public class BridgeService extends Service implements KawaBle.Listener {
         if (!answered) {
             settingsJob = "";
             Hub.settingsWritePending = null;
-            noteSettings("No answer from the bike: nothing was changed as far as KawaNav knows. Check the dash.");
+            noteSettings("No answer from the bike: nothing was changed as far as ANav knows. Check the dash.");
             Logger.log("Bike: no answer to the settings write; nothing was changed as far as we know");
             return;
         }
@@ -437,7 +437,7 @@ public class BridgeService extends Service implements KawaBle.Listener {
             startForeground(NOTIFICATION_ID, buildNotification("Starting…"),
                     ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE);
         }
-        wakeLock = getSystemService(PowerManager.class).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "KawaNav:bridge");
+        wakeLock = getSystemService(PowerManager.class).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "ANav:bridge");
         wakeLock.setReferenceCounted(false);
         wakeLock.acquire();
 
@@ -513,7 +513,7 @@ public class BridgeService extends Service implements KawaBle.Listener {
                 applySettings();
             }
         } catch (SecurityException e) {
-            Logger.log("GPS not allowed in the background right now: open KawaNav once to enable curve detection");
+            Logger.log("GPS not allowed in the background right now: open ANav once to enable curve detection");
         }
     }
 
@@ -1135,13 +1135,13 @@ public class BridgeService extends Service implements KawaBle.Listener {
         lastCameraAt = now;
         Logger.log("Camera: " + out.alert);
         sayCamera(out.cameraId);
-        if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return;
+        if (!Compat.canNotify(this)) return;
         PendingIntent open = PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class),
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         Notification n = new Notification.Builder(this, CHANNEL_ALERTS)
                 .setSmallIcon(android.R.drawable.ic_dialog_alert)
                 .setContentTitle(out.alert)
-                .setContentText("From the offline map data of KawaNav")
+                .setContentText("From the offline map data of ANav")
                 .setContentIntent(open)
                 .setAutoCancel(true)
                 .build();
@@ -1222,7 +1222,7 @@ public class BridgeService extends Service implements KawaBle.Listener {
         }
         for (BikeAlerts.Alert a : alertTracker.fresh(alerts)) {
             Logger.log("Bike warning: " + a.title + " (" + a.detail + ")");
-            if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) continue;
+            if (!Compat.canNotify(this)) continue;
             PendingIntent open = PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class),
                     PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
             Notification n = new Notification.Builder(this, CHANNEL_ALERTS)
@@ -1340,7 +1340,7 @@ public class BridgeService extends Service implements KawaBle.Listener {
      * is the only part of the app that has a notification channel.
      */
     public static void announceRide(Context c, String name, String line, String rideId) {
-        if (c.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return;
+        if (!Compat.canNotify(c)) return;
         Intent open = new Intent(c, RideActivity.class).putExtra(RideActivity.EXTRA_ID, rideId);
         PendingIntent tap = PendingIntent.getActivity(c, rideId.hashCode(), open,
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
@@ -1364,7 +1364,7 @@ public class BridgeService extends Service implements KawaBle.Listener {
     public static void warnClutch(Context c, Ride r) {
         Logger.log(String.format(java.util.Locale.ROOT, "Ride: clutch may be slipping, %d s in %d roll-ons, "
                 + "up to %+.1f %%", r.clutchSlipS, r.clutchSlipRuns, r.clutchMaxPct));
-        if (c.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return;
+        if (!Compat.canNotify(c)) return;
         Intent open = new Intent(c, RideActivity.class).putExtra(RideActivity.EXTRA_ID, r.id);
         PendingIntent tap = PendingIntent.getActivity(c, ("clutch" + r.id).hashCode(), open,
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
@@ -1388,7 +1388,7 @@ public class BridgeService extends Service implements KawaBle.Listener {
      * is where the rider has to do something about it.
      */
     private void announceOn(String channel, int id, String title, Class<?> screen, String text) {
-        if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return;
+        if (!Compat.canNotify(this)) return;
         PendingIntent open = PendingIntent.getActivity(this, id, new Intent(this, screen),
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         Notification n = new Notification.Builder(this, channel)
@@ -1424,7 +1424,7 @@ public class BridgeService extends Service implements KawaBle.Listener {
 
     private void updateNotification() {
         String text = Hub.bikeStatus + " · " + Hub.outputStatus
-                + (locationAllowed ? "" : "\nCurve detection paused: tap to open KawaNav");
+                + (locationAllowed ? "" : "\nCurve detection paused: tap to open ANav");
         if (text.equals(lastNotificationText)) return;
         lastNotificationText = text;
         getSystemService(NotificationManager.class).notify(NOTIFICATION_ID, buildNotification(text));
@@ -1437,7 +1437,7 @@ public class BridgeService extends Service implements KawaBle.Listener {
                 new Intent(this, BridgeService.class).setAction(ACTION_STOP), PendingIntent.FLAG_IMMUTABLE);
         return new Notification.Builder(this, CHANNEL)
                 .setSmallIcon(android.R.drawable.ic_menu_directions)
-                .setContentTitle("KawaNav")
+                .setContentTitle("ANav")
                 .setContentText(text)
                 .setStyle(new Notification.BigTextStyle().bigText(text))
                 .setContentIntent(open)

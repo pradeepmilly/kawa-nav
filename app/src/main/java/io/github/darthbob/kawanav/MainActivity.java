@@ -75,9 +75,9 @@ public class MainActivity extends KawaActivity {
     // first start: walks through every permission once (see continueSetup)
     private static final String KEY_SETUP_STEP = "setup_step";
     private static final String KEY_NOTICE_SEEN = "riding_notice_seen";
-    static final String RIDING_NOTICE = "KawaNav is a riding aid, not a safety system. Directions and curves can "
+    static final String RIDING_NOTICE = "ANav is a riding aid, not a safety system. Directions and curves can "
             + "be late, missing or wrong. Always ride by what you see on the road and keep your eyes on it.";
-    static final String AFFILIATION_NOTICE = "KawaNav is an independent project, not affiliated with or endorsed "
+    static final String AFFILIATION_NOTICE = "ANav is an independent project, not affiliated with or endorsed "
             + "by Kawasaki or Google.";
     private static final int SETUP_STEPS = 4;
     private boolean setupWaiting;  // a permission dialog or settings screen of the guide is open
@@ -372,8 +372,8 @@ public class MainActivity extends KawaActivity {
                 setupDialog = true;
                 new AlertDialog.Builder(this)
                         .setTitle("Read Google Maps directions")
-                        .setMessage("To show Maps' directions on the dash, KawaNav reads Maps' navigation "
-                                + "notification.\n\nOn the next screen, turn on \"KawaNav\".")
+                        .setMessage("To show Maps' directions on the dash, ANav reads Maps' navigation "
+                                + "notification.\n\nOn the next screen, turn on \"ANav\".")
                         .setPositiveButton("Continue", (d, w) -> {
                             setupDialog = false;
                             setupWaiting = true;
@@ -418,12 +418,12 @@ public class MainActivity extends KawaActivity {
         setupDialog = true; // the first-start guide waits for this dialog
         LinearLayout c = column();
         c.setPadding(dp(24), dp(8), dp(24), 0);
-        c.addView(itemTitle("KawaNav was installed from a downloaded file, so Android protects this setting. "
+        c.addView(itemTitle("ANav was installed from a downloaded file, so Android protects this setting. "
                 + "Unlock it once:\n\n"
-                + "1. \"Try the switch\": tap KawaNav and its greyed-out switch once. Android refuses, "
+                + "1. \"Try the switch\": tap ANav and its greyed-out switch once. Android refuses, "
                 + "but this makes step 2 appear.\n"
                 + "2. \"Open app info\": tap ⋮ at the top right, then \"Allow restricted settings\" and confirm.\n"
-                + "3. Back in KawaNav, tap \"Open\" for Google Maps directions: the switch works now."));
+                + "3. Back in ANav, tap \"Open\" for Google Maps directions: the switch works now."));
         android.widget.ImageView shot = new android.widget.ImageView(this);
         shot.setImageResource(R.drawable.restricted_settings_help);
         shot.setAdjustViewBounds(true);
@@ -477,7 +477,7 @@ public class MainActivity extends KawaActivity {
         LinearLayout head = row();
         head.setPadding(0, dp(Ui.SPACE2), 0, dp(Ui.SPACE2));
         head.setMinimumHeight(dp(56));
-        TextView title = display("KawaNav");
+        TextView title = display("ANav");
         head.addView(title, weight());
         statusChip = pill("", Ui.surface(night), Ui.inkSecondary(night));
         statusChip.setTextSize(13);
@@ -696,7 +696,7 @@ public class MainActivity extends KawaActivity {
             statusHint.setText(autostart && Hub.autostartPaused(this)
                     ? "Stopped by hand: the automatic start waits until the bike is switched off (your Bluetooth "
                     + "device still starts it). Start connects now."
-                    : "Start before the ride, or let KawaNav start by itself (Settings).");
+                    : "Start before the ride, or let ANav start by itself (Settings).");
         } else {
             boolean noBike = Hub.bikeStatus.startsWith("No paired");
             chip = Hub.bikeConnected ? "Connected" : noBike ? "Not paired" : "Searching";
@@ -747,7 +747,7 @@ public class MainActivity extends KawaActivity {
         meterSource.setVisibility(meterSource.getText().length() > 0 ? View.VISIBLE : View.GONE);
         // the text sits next to the arrow, or flush left when there is none
         meterTextBlock.setPadding(meterArrow.getVisibility() == View.VISIBLE ? dp(Ui.SPACE3) : 0, 0, 0, 0);
-        startButton.setText(Hub.serviceRunning ? "Stop KawaNav" : "Start KawaNav");
+        startButton.setText(Hub.serviceRunning ? "Stop ANav" : "Start ANav");
         if (Hub.serviceRunning) neutral(startButton);
         else primary(startButton);
 
@@ -843,17 +843,17 @@ public class MainActivity extends KawaActivity {
         banner.addView(sub);
         permRow = bannerRow("Allow Bluetooth, location and notifications",
                 "To talk to the bike and find the curves ahead", "Allow", v -> requestMissingPermissions());
-        bluetoothRow = bannerRow("Turn on Bluetooth", "KawaNav cannot reach the bike while it is off", "Turn on",
+        bluetoothRow = bannerRow("Turn on Bluetooth", "ANav cannot reach the bike while it is off", "Turn on",
                 v -> enableBluetooth());
         pairRow = bannerRow("Pair your bike", PAIR_HINT, "Pair", v -> pairBike());
         pairSub = (TextView) pairRow.getTag();
         gpsRow = bannerRow("Turn on location", "Upcoming curves need GPS", "Open",
                 v -> startActivity(new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)));
         accessRow = bannerRow("Allow reading Google Maps directions", installedFromFile()
-                        ? "Turn on \"KawaNav\" in the list that opens. Greyed out? Tap for help"
-                        : "Turn on \"KawaNav\" in the list that opens",
+                        ? "Turn on \"ANav\" in the list that opens. Greyed out? Tap for help"
+                        : "Turn on \"ANav\" in the list that opens",
                 "Open", v -> openListenerSettings());
-        batteryRow = bannerRow("Allow unrestricted battery use", "So Android does not stop KawaNav in your pocket",
+        batteryRow = bannerRow("Allow unrestricted battery use", "So Android does not stop ANav in your pocket",
                 "Allow", v -> requestBatteryExemption());
         bgLocRow = bannerRow("Set location to \"Allow all the time\"", "For curves after an automatic start",
                 "Allow", v -> askBackgroundLocation());
@@ -985,9 +985,9 @@ public class MainActivity extends KawaActivity {
         if (setupDialog || setupWaiting || prefs.getInt(KEY_SETUP_STEP, 0) < SETUP_STEPS) return;
         Logger.log("Update " + r.version + " offered");
         new AlertDialog.Builder(this)
-                .setTitle("KawaNav " + r.version + " is available")
+                .setTitle("ANav " + r.version + " is available")
                 .setMessage(r.changes + (Hub.serviceRunning
-                        ? "\n\nKawaNav stops while updating. Start it again afterwards." : ""))
+                        ? "\n\nANav stops while updating. Start it again afterwards." : ""))
                 .setPositiveButton("Update", (d, w) -> installUpdate(r))
                 .setNeutralButton("Later", null)
                 .setNegativeButton("Skip this version", (d, w) -> {
@@ -1003,7 +1003,7 @@ public class MainActivity extends KawaActivity {
         if (!getPackageManager().canRequestPackageInstalls()) {
             new AlertDialog.Builder(this)
                     .setTitle("Allow installing updates")
-                    .setMessage("Android asks once whether KawaNav may install apps.\n\n"
+                    .setMessage("Android asks once whether ANav may install apps.\n\n"
                             + "On the next screen, turn on \"Allow from this source\", then go back.")
                     .setPositiveButton("Continue", (d, w) -> {
                         pendingUpdate = r;
@@ -1021,7 +1021,7 @@ public class MainActivity extends KawaActivity {
         c.setPadding(dp(24), dp(12), dp(24), 0);
         c.addView(bar, matchWrap());
         AlertDialog dialog = new AlertDialog.Builder(this)
-                .setTitle("Downloading KawaNav " + r.version)
+                .setTitle("Downloading ANav " + r.version)
                 .setView(c)
                 .setCancelable(false)
                 .show();

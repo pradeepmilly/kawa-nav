@@ -529,9 +529,9 @@ public class RideActivity extends KawaActivity {
         r.addView(iconButton(destructiveButton("Delete", v -> confirmDelete()), R.drawable.ic_trash), weight());
         c.addView(r);
         TextView caption = note("CSV has Rideology's columns, so the existing tools can read the ride. "
-                + "\"CSV (all values)\" has every value KawaNav records, one column each — the same table the "
+                + "\"CSV (all values)\" has every value ANav records, one column each — the same table the "
                 + "app keeps, which is what \"Raw file\" gives too, in the app's own format. GPX is a track for "
-                + "map programs. All of them go to Download/KawaNav.");
+                + "map programs. All of them go to Download/ANav.");
         caption.setPadding(0, dp(Ui.SPACE2), 0, 0);
         c.addView(caption);
         return c;
@@ -624,7 +624,7 @@ public class RideActivity extends KawaActivity {
         try {
             startActivity(Intent.createChooser(share, "Share " + name));
         } catch (android.content.ActivityNotFoundException e) {
-            android.widget.Toast.makeText(this, name + " saved to Download/KawaNav",
+            android.widget.Toast.makeText(this, name + " saved to Download/ANav",
                     android.widget.Toast.LENGTH_LONG).show();
         }
     }
@@ -633,7 +633,7 @@ public class RideActivity extends KawaActivity {
         android.content.ContentValues v = new android.content.ContentValues();
         v.put(android.provider.MediaStore.Downloads.DISPLAY_NAME, name);
         v.put(android.provider.MediaStore.Downloads.MIME_TYPE, mime);
-        v.put(android.provider.MediaStore.Downloads.RELATIVE_PATH, "Download/KawaNav");
+        v.put(android.provider.MediaStore.Downloads.RELATIVE_PATH, "Download/ANav");
         Uri uri = getContentResolver().insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
         if (uri == null) return null;
         try (java.io.OutputStream out = getContentResolver().openOutputStream(uri)) {

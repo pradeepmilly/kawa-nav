@@ -129,6 +129,7 @@ public class BikePresence extends CompanionDeviceService {
      * onResume, so one removed from the system Bluetooth settings is picked up on the way back.
      */
     public static AssociationInfo association(Context c) {
+        if (Build.VERSION.SDK_INT < 33) return null;
         synchronized (CACHE) {
             if (!cachedValid) {
                 List<AssociationInfo> l = cdm(c).getMyAssociations();
@@ -163,6 +164,10 @@ public class BikePresence extends CompanionDeviceService {
      * then bonds with it. With autostart already set up, bonds with that bike directly.
      */
     public static void pair(Activity a) {
+        if (Build.VERSION.SDK_INT < 33) {
+            openBluetoothSettings(a);
+            return;
+        }
         AssociationInfo info = association(a);
         if (info != null) {
             bond(a, info);
@@ -187,7 +192,7 @@ public class BikePresence extends CompanionDeviceService {
         BroadcastReceiver r = new BroadcastReceiver() {
             @Override
             public void onReceive(Context ctx, Intent i) {
-                BluetoothDevice b = i.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE, BluetoothDevice.class);
+                BluetoothDevice b = Compat.parcelable(i, BluetoothDevice.EXTRA_DEVICE, BluetoothDevice.class);
                 if (b == null || !b.getAddress().equals(d.getAddress())) return;
                 int state = i.getIntExtra(BluetoothDevice.EXTRA_BOND_STATE, BluetoothDevice.ERROR);
                 if (state == BluetoothDevice.BOND_BONDED) {
@@ -234,7 +239,16 @@ public class BikePresence extends CompanionDeviceService {
     // Note: invalidate() is called from the association callbacks below and from disable(), never from
     // paired(): pairing bonds the phone with a bike the association already points at.
 
+    private static void openBluetoothSettings(Activity a) {
+        Hub.pairStatus = "Pair the bike in Bluetooth settings, then come back";
+        a.startActivity(new android.content.Intent(android.provider.Settings.ACTION_BLUETOOTH_SETTINGS));
+    }
+
     private static void associate(Activity a, BluetoothDevice paired, boolean thenPair) {
+        if (Build.VERSION.SDK_INT < 33) {
+            openBluetoothSettings(a);
+            return;
+        }
         AssociationRequest.Builder b = new AssociationRequest.Builder().setSingleDevice(false);
         if (paired != null) {
             b.addDeviceFilter(new BluetoothLeDeviceFilter.Builder()

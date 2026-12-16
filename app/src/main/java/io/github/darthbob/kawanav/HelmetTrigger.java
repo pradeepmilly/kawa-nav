@@ -34,7 +34,7 @@ public class HelmetTrigger extends BroadcastReceiver {
             Logger.log("Helmet connected, but " + Hub.BLUETOOTH_HINT);
             return;
         }
-        BluetoothDevice d = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE, BluetoothDevice.class);
+        BluetoothDevice d = Compat.parcelable(intent, BluetoothDevice.EXTRA_DEVICE, BluetoothDevice.class);
         String helmet = Hub.prefs(context).getString(Hub.KEY_HELMET, null);
         if (d == null || helmet == null || !helmet.equals(d.getAddress())) return;
 

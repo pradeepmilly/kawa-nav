@@ -38,7 +38,7 @@ final class FieldTests {
             new Test("tyre_ratio", HEALTH, "Rear tyre pressure and the wheel speeds",
                     "The bike has no tyre pressure sensors, but it sends both wheel speeds. On steady riding the "
                             + "rear wheel turns a fixed amount slower than the front (0.988 on the Z900), the same to "
-                            + "0.06% from ride to ride. If a soft rear tyre moves that ratio clearly, KawaNav can warn "
+                            + "0.06% from ride to ride. If a soft rear tyre moves that ratio clearly, ANav can warn "
                             + "about a slow puncture, like cars without pressure sensors do.",
                     "1. Both tyres at their usual cold pressure: record a ride of 20 minutes or more with steady "
                             + "riding at 40–100 km/h.\n"

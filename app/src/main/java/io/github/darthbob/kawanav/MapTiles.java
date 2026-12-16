@@ -44,7 +44,7 @@ public final class MapTiles {
     /** After a failed download (no network) a tile is not asked for again for this long. */
     static final long RETRY_MS = 30_000;
     private static final String URL = "https://tile.openstreetmap.org/%d/%d/%d.png";
-    private static final String USER_AGENT = "KawaNav/" + BuildConfig.VERSION_NAME
+    private static final String USER_AGENT = "ANav/" + BuildConfig.VERSION_NAME
             + " (+https://github.com/Darthbob/kawa-nav)";
     private static final double MAX_LAT = 85.0511287798;
 

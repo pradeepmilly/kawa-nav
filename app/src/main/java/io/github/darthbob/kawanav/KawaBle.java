@@ -208,9 +208,30 @@ public final class KawaBle {
         return true;
     }
 
+    @SuppressWarnings("deprecation")
+    private int write(byte[] data) {
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            return gatt.writeCharacteristic(writeChar, data, BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT);
+        }
+        writeChar.setWriteType(BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT);
+        writeChar.setValue(data);
+        // Android 12 only answers true or false; a refusal is almost always "still busy"
+        return gatt.writeCharacteristic(writeChar) ? BluetoothGatt.GATT_SUCCESS : WRITE_BUSY;
+    }
+
+    @SuppressWarnings("deprecation")
+    private static void enableNotify(BluetoothGatt g, BluetoothGattDescriptor d) {
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            g.writeDescriptor(d, BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE);
+        } else {
+            d.setValue(BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE);
+            g.writeDescriptor(d);
+        }
+    }
+
     private void send(byte[] data, String label, boolean urgent) {
         waiting = WAIT_WRITE;
-        int rc = gatt.writeCharacteristic(writeChar, data, BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT);
+        int rc = write(data);
         int type = data[0] & 0xFF;
         if (rc == WRITE_BUSY) {
             // Android still waits for an earlier write's answer (late after our timeout): keep this frame
@@ -370,7 +391,7 @@ public final class KawaBle {
                     opDone();
                     return;
                 }
-                g.writeDescriptor(d, BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE);
+                enableNotify(g, d);
             });
         }
         enqueue(() -> {
@@ -531,6 +552,23 @@ public final class KawaBle {
                 }
                 opDone();
             });
+        }
+
+        // Android 12 calls these two; Android 13+ calls the ones with a value argument
+        @Override
+        @SuppressWarnings("deprecation")
+        public void onCharacteristicRead(BluetoothGatt g, BluetoothGattCharacteristic c, int status) {
+            if (android.os.Build.VERSION.SDK_INT >= 33) return;
+            byte[] v = c.getValue();
+            onCharacteristicRead(g, c, v == null ? new byte[0] : v.clone(), status);
+        }
+
+        @Override
+        @SuppressWarnings("deprecation")
+        public void onCharacteristicChanged(BluetoothGatt g, BluetoothGattCharacteristic c) {
+            if (android.os.Build.VERSION.SDK_INT >= 33) return;
+            byte[] v = c.getValue();
+            if (v != null) onCharacteristicChanged(g, c, v.clone());
         }
 
         @Override

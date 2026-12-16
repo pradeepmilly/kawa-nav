@@ -22,7 +22,7 @@ public final class RideExport {
         sb.append("UserAccount Name,").append(cell(userName)).append('\n');
         sb.append("Title,").append(cell(ride.name)).append('\n');
         sb.append("Comment,").append(cell(comment)).append('\n');
-        sb.append("Vehicle Nickname,").append(cell(ride.hasBike ? "KawaNav" : "")).append('\n');
+        sb.append("Vehicle Nickname,").append(cell(ride.hasBike ? "ANav" : "")).append('\n');
         sb.append(String.format(Locale.ROOT, "Distance(km),%.1f%n", km));
         sb.append(String.format(Locale.ROOT, "Time(min),%d%n", Math.round(ride.activeMs / 60_000.0)));
         sb.append("R.Score,\n");
@@ -80,7 +80,7 @@ public final class RideExport {
                 .format(new java.util.Date(ride.start)));
         sb.append(String.format(java.util.Locale.ROOT, " · %.2f km · %d min",
                 ride.km(), Math.round(ride.activeMs / 60_000.0)));
-        sb.append(" · every value KawaNav recorded").append('\n');
+        sb.append(" · every value ANav recorded").append('\n');
         sb.append(RideTsv.header()).append('\n');
         for (RideTsv.Sample s : samples) sb.append(s.line()).append('\n');
         return sb.toString();
@@ -109,7 +109,7 @@ public final class RideExport {
     public static String gpx(Ride ride, List<RideTsv.Sample> samples) {
         StringBuilder sb = new StringBuilder(samples.size() * 120 + 400);
         sb.append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
-        sb.append("<gpx version=\"1.1\" creator=\"KawaNav\" xmlns=\"http://www.topografix.com/GPX/1/1\" ")
+        sb.append("<gpx version=\"1.1\" creator=\"ANav\" xmlns=\"http://www.topografix.com/GPX/1/1\" ")
                 .append("xmlns:kawanav=\"https://github.com/Darthbob/kawa-nav\">\n");
         sb.append("  <metadata><name>").append(xml(ride.name)).append("</name>")
                 .append("<time>").append(iso(ride.start)).append("</time></metadata>\n");

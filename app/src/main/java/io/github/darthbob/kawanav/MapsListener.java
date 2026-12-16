@@ -27,6 +27,7 @@ public class MapsListener extends NotificationListenerService {
     public static final String MAPS = "com.google.android.apps.maps";
 
     private IconMemory icons;
+    private CallAnnouncer caller;
     private String lastKey = "";
     private int navNotificationId = Integer.MIN_VALUE;
 
@@ -35,6 +36,13 @@ public class MapsListener extends NotificationListenerService {
         super.onCreate();
         Logger.init(this);
         icons = new IconMemory(this);
+        caller = new CallAnnouncer(this);
+    }
+
+    @Override
+    public void onDestroy() {
+        caller.shutdown();
+        super.onDestroy();
     }
 
     @Override
@@ -59,6 +67,7 @@ public class MapsListener extends NotificationListenerService {
     public void onNotificationPosted(StatusBarNotification sbn) {
         NotifCapture.onPosted(this, sbn);   // debug builds, switched on in the hidden card
         dashAlert(sbn, true);
+        caller.posted(sbn);
         if (!MAPS.equals(sbn.getPackageName())) return;
         Notification n = sbn.getNotification();
         boolean nav = Notification.CATEGORY_NAVIGATION.equals(n.category)
@@ -162,6 +171,7 @@ public class MapsListener extends NotificationListenerService {
     public void onNotificationRemoved(StatusBarNotification sbn) {
         NotifCapture.onRemoved(this, sbn);
         dashAlert(sbn, false);
+        caller.removed(sbn);
         if (MAPS.equals(sbn.getPackageName()) && sbn.getId() == navNotificationId) {
             Logger.log("Maps navigation ended");
             lastKey = "";

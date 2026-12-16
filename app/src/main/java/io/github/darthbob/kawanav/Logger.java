@@ -21,7 +21,7 @@ import java.util.Locale;
 public final class Logger {
     private Logger() {}
 
-    private static final String TAG = "KawaNav";
+    private static final String TAG = "ANav";
     private static final String FILE = "kawanav.log";
     private static final long MAX_FILE_BYTES = 2_000_000;
 

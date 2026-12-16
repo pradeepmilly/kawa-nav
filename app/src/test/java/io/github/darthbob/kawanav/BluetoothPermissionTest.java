@@ -20,8 +20,8 @@ public class BluetoothPermissionTest {
         assertTrue(Hub.BLUETOOTH_HINT, Hub.BLUETOOTH_HINT.contains("Bluetooth"));
         assertTrue("the rider has to know where to look",
                 Hub.BLUETOOTH_HINT.contains("Nearby devices"));
-        assertTrue("and it has to say KawaNav is the one asking",
-                Hub.BLUETOOTH_HINT.contains("KawaNav"));
+        assertTrue("and it has to say ANav is the one asking",
+                Hub.BLUETOOTH_HINT.contains("ANav"));
     }
 
     @Test

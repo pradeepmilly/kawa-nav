@@ -57,7 +57,7 @@ public class SettingsActivity extends KawaActivity {
             + "• Hairpin (U-turn arrow): 150° or more and tighter than 35 m";
     /** Explanation of "Spoken curve warnings"; values from CurveAlerts. */
     private static final String CURVE_SOUND_INFO =
-            "KawaNav says the kind of bend and its direction, like \"Sharp bend left\" or \"Hairpin right\", "
+            "ANav says the kind of bend and its direction, like \"Sharp bend left\" or \"Hairpin right\", "
             + "about 6 seconds before the bend starts at your speed: from 50 m before it when slow up to 300 m "
             + "when fast. Each bend once, and nothing below 10 km/h. Your speed is the bike's own while it "
             + "is connected, which has no GPS delay; without the bike, the GPS speed.\n\n"
@@ -88,7 +88,7 @@ public class SettingsActivity extends KawaActivity {
         s.append(String.format(Locale.ROOT, "\n• From my rides: the lean you usually reach in a bend in your "
                 + "last %d rides, once they hold %d bends; Normal until then. A bend counts from %.0f km/h and "
                 + "%d° of lean. Needs rides recorded with the bike connected, and is worked out again each time "
-                + "KawaNav starts", RideStats.BEND_RIDES, RideStats.MIN_BENDS, Ride.Bends.MIN_KMH, Ride.Bends.MIN_PEAK));
+                + "ANav starts", RideStats.BEND_RIDES, RideStats.MIN_BENDS, Ride.Bends.MIN_KMH, Ride.Bends.MIN_PEAK));
         return s.append(String.format(Locale.ROOT, "\n\nComing at a bend more than %.0f%% faster than that, you hear "
                 + "it with \"slow down\" (\"Bend left, slow down\") when gentle braking would only just be enough: "
                 + "about 0.3 g, after %.1f s to hear it and react. If you are slowing down enough already, "
@@ -431,6 +431,8 @@ public class SettingsActivity extends KawaActivity {
                 + "helmet when its warning comes (\"Speed camera ahead, limit 50\"), or with beeps a two-tone "
                 + "siren, nothing like a bend's beeps. Like the curve "
                 + "warnings, only through a headset unless that is switched off", Hub.KEY_CAMERA_VOICE, false));
+        addRow(c, switchRow("Say who is calling", "While ANav is running and a headset is connected, the "
+                + "caller's name is said in the helmet", Hub.KEY_CALL_VOICE, false));
         return c;
     }
 
@@ -441,7 +443,7 @@ public class SettingsActivity extends KawaActivity {
         String noIcons = caps != null && !caps.statusIcons ? ". Your bike's dash said it shows no status icons" : "";
         String noClock = caps != null && !caps.clockSettable() ? ". Your bike's dash said the phone may not set its clock" : "";
         addRow(c, switchRow("Send arrows and icons anyway", "The dash says whether it has turn-by-turn and "
-                + "status icons at all, and KawaNav believes it, like Rideology: what it says it cannot show "
+                + "status icons at all, and ANav believes it, like Rideology: what it says it cannot show "
                 + "is not sent. Switch this on if arrows or icons worked before and stopped: some dashes "
                 + "answer wrongly.", Hub.KEY_IGNORE_CAPS, false, on -> BridgeService.settingsChanged()));
         addRow(c, switchRow("Phone battery", "The bike's display shows the phone's battery (4 bars) and when it is charging"
@@ -527,14 +529,14 @@ public class SettingsActivity extends KawaActivity {
         TextView t = note(MainActivity.RIDING_NOTICE + "\n\n" + MainActivity.AFFILIATION_NOTICE
                 + "\n\nRoad data © OpenStreetMap contributors, available under the Open Database License (ODbL), "
                 + "downloaded from Geofabrik."
-                + "\n\nKawaNav © 2026 Darthbob and jackyes. Free software under the GNU General Public "
+                + "\n\nANav © 2026 Darthbob and jackyes. Free software under the GNU General Public "
                 + "License v3, without any warranty. Source code: github.com/Darthbob/kawa-nav"
                 + "\n\nVersion " + BuildConfig.VERSION_NAME + (Hub.DEBUG_TOOLS ? " (debug)" : ""));
         t.setPadding(0, dp(Ui.SPACE3), 0, dp(Ui.SPACE3));
         t.setAutoLinkMask(android.text.util.Linkify.WEB_URLS);
         t.setLinkTextColor(Ui.accent(night));
         c.addView(t);
-        addRow(c, listRow(R.drawable.ic_download, "Export the log", "Copies KawaNav's log to Download/KawaNav, to "
+        addRow(c, listRow(R.drawable.ic_download, "Export the log", "Copies ANav's log to Download/ANav, to "
                 + "send with a problem report. It holds Google Maps' directions with street names, the bike's "
                 + "Bluetooth address and the helmet's name: read it before you share it", null, false, v -> exportLog()));
         return c;
@@ -548,7 +550,7 @@ public class SettingsActivity extends KawaActivity {
         Logger.withLogFiles(() -> {
             int n = LogExport.export(this, false);
             runOnUiThread(() -> android.widget.Toast.makeText(this, n == 0 ? "No log to export"
-                    : n + (n == 1 ? " file" : " files") + " in Download/KawaNav", android.widget.Toast.LENGTH_SHORT).show());
+                    : n + (n == 1 ? " file" : " files") + " in Download/ANav", android.widget.Toast.LENGTH_SHORT).show());
         });
     }
 
@@ -611,7 +613,7 @@ public class SettingsActivity extends KawaActivity {
         head.addView(debugPill());
         c.addView(head);
         c.addView(secondary("Writes down what other apps put in their notifications, to check what a navigation "
-                + "app shows there before KawaNav learns to read it. It copies the text of those notifications, "
+                + "app shows there before ANav learns to read it. It copies the text of those notifications, "
                 + "messages included: switch it off after the test and read the file before sending it."));
         c.addView(switchRow("Capture notifications", "Waze, and anything posted with adb. The file is under "
                 + "Android/data/" + getPackageName() + "/files/notifications", Hub.KEY_DEBUG_NOTIF_CAPTURE, false,
@@ -624,7 +626,7 @@ public class SettingsActivity extends KawaActivity {
         c.addView(notifStatus);
         Button export = secondaryButton("Export the log and the capture", v -> Logger.withLogFiles(() -> {
             int n = LogExport.export(this);
-            runOnUiThread(() -> android.widget.Toast.makeText(this, n + " files in Download/KawaNav",
+            runOnUiThread(() -> android.widget.Toast.makeText(this, n + " files in Download/ANav",
                     android.widget.Toast.LENGTH_SHORT).show());
         }));
         addRow(c, export);
@@ -653,7 +655,7 @@ public class SettingsActivity extends KawaActivity {
                 new String[]{"Capabilities only (v0.3)", "Read-only", "Full (like Rideology)"}, Hub.initLevel(this),
                 pos -> prefs.edit().putInt(Hub.KEY_DEBUG_INIT_LEVEL, pos).apply()));
         c.addView(switchRow("Skip the riding log request", "Read-only connect and ride start leave out 45 00 00 "
-                + "(as KawaNav 0.6 and before did; Rideology always sends it)", Hub.KEY_DEBUG_NO_EXT, false));
+                + "(as ANav 0.6 and before did; Rideology always sends it)", Hub.KEY_DEBUG_NO_EXT, false));
         c.addView(switchRow("Capture frames", "Every frame to and from the bike, one file per connect: "
                 + "adb pull /sdcard/Android/data/" + getPackageName() + "/files/captures/", Hub.KEY_DEBUG_CAPTURE, false));
         c.addView(markRow());

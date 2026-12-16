@@ -234,7 +234,7 @@ public abstract class KawaActivity extends Activity {
             boolean running = Hub.serviceRunning;
             String problem = BridgeService.startRide(this);
             android.widget.Toast.makeText(this, problem != null ? "Not started: " + problem
-                    : running ? "Recording the ride" : "Starting KawaNav and recording the ride",
+                    : running ? "Recording the ride" : "Starting ANav and recording the ride",
                     problem != null ? android.widget.Toast.LENGTH_LONG : android.widget.Toast.LENGTH_SHORT).show();
         } else {
             boolean paused = Hub.rideState == RideRecorder.PAUSED;
@@ -273,11 +273,27 @@ public abstract class KawaActivity extends Activity {
     private void registerTabBack(int tab) {
         if (backRegistered) return;
         backRegistered = true;
+        backTab = tab;
+        if (android.os.Build.VERSION.SDK_INT < 33) return; // onBackPressed below
         getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
                 android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, () -> {
                     if (tab == TAB_HOME) moveTaskToBack(true);
                     else openTab(TAB_HOME, null);
                 });
+    }
+
+    private int backTab;
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public void onBackPressed() {
+        if (android.os.Build.VERSION.SDK_INT >= 33 || !backRegistered) {
+            super.onBackPressed();
+        } else if (backTab == TAB_HOME) {
+            moveTaskToBack(true);
+        } else {
+            openTab(TAB_HOME, null);
+        }
     }
 
     /**
@@ -1138,11 +1154,11 @@ public abstract class KawaActivity extends Activity {
         if (hasBackgroundLocation()) return;
         new AlertDialog.Builder(this)
                 .setTitle("Location: \"Allow all the time\"")
-                .setMessage("Autostart starts KawaNav while your phone is locked in your pocket. "
-                        + "To show curve warnings then, KawaNav needs GPS in the background.\n\n"
+                .setMessage("Autostart starts ANav while your phone is locked in your pocket. "
+                        + "To show curve warnings then, ANav needs GPS in the background.\n\n"
                         + "On the next screen, select \"Allow all the time\".\n\n"
                         + "Without it, Google Maps arrows still work, but curve warnings only start "
-                        + "after you open KawaNav.")
+                        + "after you open ANav.")
                 .setPositiveButton("Continue", (d, w) -> {
                     if (onContinue != null) onContinue.run();
                     if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {

@@ -57,7 +57,7 @@ public class OfflineService extends Service {
         Hub.offlineRunning = true;
         // keep the CPU on with the screen off: converting a state takes a few minutes
         android.os.PowerManager.WakeLock wl = getSystemService(android.os.PowerManager.class)
-                .newWakeLock(android.os.PowerManager.PARTIAL_WAKE_LOCK, "KawaNav:offline");
+                .newWakeLock(android.os.PowerManager.PARTIAL_WAKE_LOCK, "ANav:offline");
         wl.acquire(3 * 3600_000L);
         worker = new Thread(() -> {
             try {
@@ -205,7 +205,7 @@ public class OfflineService extends Service {
     private Notification notification(String text) {
         return new Notification.Builder(this, CHANNEL)
                 .setSmallIcon(android.R.drawable.stat_sys_download)
-                .setContentTitle("KawaNav offline roads")
+                .setContentTitle("ANav offline roads")
                 .setContentText(text)
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)

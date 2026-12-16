@@ -205,6 +205,7 @@ public final class Hub {
     public static final String KEY_CURVE_BEEPS = "curve_beeps";
     /** With the speed camera warnings on: each camera also said in the helmet (off unless turned on). */
     public static final String KEY_CAMERA_VOICE = "camera_voice";
+    public static final String KEY_CALL_VOICE = "call_voice";
     /** Spoken curve warnings only while a headset is connected (on unless turned off). */
     public static final String KEY_CURVE_SOUND_HEADSET = "curve_sound_headset";
 
@@ -277,7 +278,7 @@ public final class Hub {
 
     /** What the app says when the Bluetooth permission is missing: it cannot talk to the bike. */
     public static final String BLUETOOTH_HINT =
-            "KawaNav is not allowed to use Bluetooth: open KawaNav and allow \"Nearby devices\".";
+            "ANav is not allowed to use Bluetooth: open ANav and allow \"Nearby devices\".";
 
     /**
      * Extras that only a debug build acts on. {@link MainActivity} is exported, so a release build must
