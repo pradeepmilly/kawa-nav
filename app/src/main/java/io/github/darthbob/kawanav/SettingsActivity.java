@@ -807,7 +807,7 @@ public class SettingsActivity extends KawaActivity {
 
         // --- autostart
         android.companion.AssociationInfo bike = BikePresence.association(this);
-        autoBikeSub.setText(bike != null ? "On for " + bike.getDisplayName()
+        autoBikeSub.setText(android.os.Build.VERSION.SDK_INT >= 33 && bike != null ? "On for " + bike.getDisplayName()
                 : "Set up once next to the bike, ignition on, Rideology closed");
         autoBikeButton.setText(bike != null ? "Turn off" : "Set up");
 

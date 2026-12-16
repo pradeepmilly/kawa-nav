@@ -119,7 +119,7 @@ public final class Updater {
         for (PackageInstaller.SessionInfo s : pi.getMySessions()) pi.abandonSession(s.getSessionId()); // earlier tries
         PackageInstaller.SessionParams params = new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
         params.setAppPackageName(c.getPackageName());
-        params.setPackageSource(PackageInstaller.PACKAGE_SOURCE_DOWNLOADED_FILE);
+        if (android.os.Build.VERSION.SDK_INT >= 33) params.setPackageSource(PackageInstaller.PACKAGE_SOURCE_DOWNLOADED_FILE);
         if (r.apkSize > 0) params.setSize(r.apkSize);
         int id = pi.createSession(params);
         try (PackageInstaller.Session session = pi.openSession(id)) {

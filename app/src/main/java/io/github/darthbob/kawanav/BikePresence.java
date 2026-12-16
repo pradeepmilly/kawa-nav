@@ -178,6 +178,7 @@ public class BikePresence extends CompanionDeviceService {
     }
 
     private static void bond(Context c, AssociationInfo info) {
+        if (Build.VERSION.SDK_INT < 33) return; // companion associations: Android 13+
         BluetoothAdapter adapter = c.getSystemService(BluetoothManager.class).getAdapter();
         BluetoothDevice d = adapter.getRemoteDevice(info.getDeviceMacAddress().toString().toUpperCase(java.util.Locale.ROOT));
         if (d.getBondState() == BluetoothDevice.BOND_BONDED) {
@@ -287,6 +288,7 @@ public class BikePresence extends CompanionDeviceService {
     /** Asks Android to wake us when the bike appears; survives reboots (the system keeps it). */
     @SuppressWarnings("deprecation")
     public static void observe(Context c, AssociationInfo info) {
+        if (Build.VERSION.SDK_INT < 33) return; // companion associations: Android 13+
         try {
             if (Build.VERSION.SDK_INT >= 36) {
                 cdm(c).startObservingDevicePresence(new ObservingDevicePresenceRequest.Builder()
@@ -301,6 +303,7 @@ public class BikePresence extends CompanionDeviceService {
     }
 
     public static void disable(Context c) {
+        if (Build.VERSION.SDK_INT < 33) return; // companion associations: Android 13+
         AssociationInfo info = association(c);
         if (info == null) return;
         cdm(c).disassociate(info.getId());

@@ -403,6 +403,7 @@ public class MainActivity extends KawaActivity {
      * "restricted settings" such as notification access until the user allows them in App info.
      */
     private boolean installedFromFile() {
+        if (android.os.Build.VERSION.SDK_INT < 33) return false; // no restricted settings before Android 13
         try {
             int source = getPackageManager().getInstallSourceInfo(getPackageName()).getPackageSource();
             return source == PackageInstaller.PACKAGE_SOURCE_DOWNLOADED_FILE

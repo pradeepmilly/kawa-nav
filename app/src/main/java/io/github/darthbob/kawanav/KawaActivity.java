@@ -286,6 +286,7 @@ public abstract class KawaActivity extends Activity {
 
     @Override
     @SuppressWarnings("deprecation")
+    @android.annotation.SuppressLint("GestureBackNavigation") // Android 12 only; 13+ registers a callback
     public void onBackPressed() {
         if (android.os.Build.VERSION.SDK_INT >= 33 || !backRegistered) {
             super.onBackPressed();
