@@ -529,8 +529,10 @@ public class SettingsActivity extends KawaActivity {
         TextView t = note(MainActivity.RIDING_NOTICE + "\n\n" + MainActivity.AFFILIATION_NOTICE
                 + "\n\nRoad data © OpenStreetMap contributors, available under the Open Database License (ODbL), "
                 + "downloaded from Geofabrik."
-                + "\n\nANav © 2026 Darthbob and jackyes. Free software under the GNU General Public "
-                + "License v3, without any warranty. Source code: github.com/Darthbob/kawa-nav"
+                + "\n\nANav by ASAP. Credits: ASAP Aitomations."
+                + "\n\nBased on KawaNav © 2026 Darthbob and jackyes, modified in December 2026. Free software "
+                + "under the GNU General Public License v3, without any warranty. Source code: "
+                + "github.com/pradeepmilly/kawa-nav/tree/anav"
                 + "\n\nVersion " + BuildConfig.VERSION_NAME + (Hub.DEBUG_TOOLS ? " (debug)" : ""));
         t.setPadding(0, dp(Ui.SPACE3), 0, dp(Ui.SPACE3));
         t.setAutoLinkMask(android.text.util.Linkify.WEB_URLS);

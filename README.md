@@ -2,6 +2,8 @@
 
 Modified in December 2026 from [KawaNav](https://github.com/insomnium098/kawa-nav) (GPL v3): Android 12 support, new name, upstream update check off.
 
+Credits: ASAP Aitomations.
+
 Android app that shows **Google Maps turn-by-turn directions** or the **upcoming curves of the road
 you are on** on the TFT dash of a Kawasaki motorcycle, and that reads the bike's own data (odometer,
 fuel, temperatures, settings), **records your rides** with a track, charts and an export, and keeps a
