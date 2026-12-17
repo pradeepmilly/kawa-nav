@@ -4,6 +4,8 @@ Modified in December 2026 from [KawaNav](https://github.com/insomnium098/kawa-na
 
 Credits: ASAP Automations.
 
+Type a place in **Where to?** on the home screen and tap **Navigate**: ANav connects and opens Google Maps already navigating.
+
 Android app that shows **Google Maps turn-by-turn directions** or the **upcoming curves of the road
 you are on** on the TFT dash of a Kawasaki motorcycle, and that reads the bike's own data (odometer,
 fuel, temperatures, settings), **records your rides** with a track, charts and an export, and keeps a

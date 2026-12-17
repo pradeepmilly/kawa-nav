@@ -490,6 +490,7 @@ public class MainActivity extends KawaActivity {
         root.addView(bikeAlertCard());
         root.addView(cameraWarning());
         root.addView(dashPanel());
+        root.addView(destinationCard());
         root.addView(rideStrip());
         root.addView(sectionHeader(R.drawable.ic_moto, "My vehicle"));
         root.addView(vehicleCard());
@@ -586,6 +587,44 @@ public class MainActivity extends KawaActivity {
         startButton = primaryButton("", v -> toggleBridge());
         c.addView(startButton, matchWrap());
         return c;
+    }
+
+    /** Where to: connects the bike and opens Google Maps already navigating there. No API key needed. */
+    private LinearLayout destinationCard() {
+        LinearLayout c = card();
+        android.widget.EditText to = new android.widget.EditText(this);
+        to.setHint("Where to?");
+        to.setSingleLine(true);
+        to.setTextSize(16);
+        to.setTextColor(Ui.ink(night));
+        to.setHintTextColor(Ui.inkMuted(night));
+        to.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_GO);
+        to.setOnEditorActionListener((v, action, event) -> {
+            if (action != android.view.inputmethod.EditorInfo.IME_ACTION_GO) return false;
+            navigateTo(to);
+            return true;
+        });
+        c.addView(to, matchWrap());
+        c.addView(primaryButton("Navigate", v -> navigateTo(to)), matchWrap());
+        return c;
+    }
+
+    private void navigateTo(android.widget.EditText to) {
+        String place = to.getText().toString().trim();
+        if (place.isEmpty()) {
+            to.setError("Type a place or address");
+            return;
+        }
+        if (!Hub.serviceRunning) toggleBridge();
+        // mode=l: two-wheeler routes
+        Intent maps = new Intent(Intent.ACTION_VIEW,
+                android.net.Uri.parse("google.navigation:q=" + android.net.Uri.encode(place) + "&mode=l"))
+                .setPackage("com.google.android.apps.maps");
+        try {
+            startActivity(maps);
+        } catch (android.content.ActivityNotFoundException e) {
+            android.widget.Toast.makeText(this, "Google Maps is not installed", android.widget.Toast.LENGTH_SHORT).show();
+        }
     }
 
     /** While a ride is recorded: its time and distance, Pause / Continue and Stop. Gone otherwise. */
