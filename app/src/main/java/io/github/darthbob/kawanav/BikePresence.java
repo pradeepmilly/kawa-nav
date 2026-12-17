@@ -165,7 +165,7 @@ public class BikePresence extends CompanionDeviceService {
      */
     public static void pair(Activity a) {
         if (Build.VERSION.SDK_INT < 33) {
-            openBluetoothSettings(a);
+            scanAndPair(a);
             return;
         }
         AssociationInfo info = association(a);
@@ -181,6 +181,10 @@ public class BikePresence extends CompanionDeviceService {
         if (Build.VERSION.SDK_INT < 33) return; // companion associations: Android 13+
         BluetoothAdapter adapter = c.getSystemService(BluetoothManager.class).getAdapter();
         BluetoothDevice d = adapter.getRemoteDevice(info.getDeviceMacAddress().toString().toUpperCase(java.util.Locale.ROOT));
+        bond(c, d, String.valueOf(info.getDisplayName()));
+    }
+
+    private static void bond(Context c, BluetoothDevice d, String name) {
         if (d.getBondState() == BluetoothDevice.BOND_BONDED) {
             paired(c, d);
             return;
@@ -209,7 +213,7 @@ public class BikePresence extends CompanionDeviceService {
         bondReceiver = r;
         bondContext = app;
         app.registerReceiver(r, new IntentFilter(BluetoothDevice.ACTION_BOND_STATE_CHANGED), Context.RECEIVER_EXPORTED);
-        Logger.log("Pairing with " + info.getDisplayName() + " (" + d.getAddress() + ")…");
+        Logger.log("Pairing with " + name + " (" + d.getAddress() + ")…");
         if (d.createBond()) {
             Hub.pairStatus = "Pairing… confirm on the phone (and the dash) if asked";
         } else {
@@ -240,14 +244,58 @@ public class BikePresence extends CompanionDeviceService {
     // Note: invalidate() is called from the association callbacks below and from disable(), never from
     // paired(): pairing bonds the phone with a bike the association already points at.
 
-    private static void openBluetoothSettings(Activity a) {
-        Hub.pairStatus = "Pair the bike in Bluetooth settings, then come back";
-        a.startActivity(new android.content.Intent(android.provider.Settings.ACTION_BLUETOOTH_SETTINGS));
+    private static boolean scanning;
+
+    /**
+     * Android 12: finds the bike with a Bluetooth LE scan and bonds with it. Android's own Bluetooth
+     * settings cannot do this for the dash ("an app is needed to use this device").
+     */
+    private static void scanAndPair(Activity a) {
+        if (scanning) return;
+        if (a.checkSelfPermission(android.Manifest.permission.BLUETOOTH_SCAN)
+                != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            a.requestPermissions(new String[]{android.Manifest.permission.BLUETOOTH_SCAN,
+                    android.Manifest.permission.BLUETOOTH_CONNECT}, 1);
+            Hub.pairStatus = "Allow nearby devices, then tap Pair again";
+            return;
+        }
+        BluetoothAdapter adapter = a.getSystemService(BluetoothManager.class).getAdapter();
+        android.bluetooth.le.BluetoothLeScanner scanner = adapter == null ? null : adapter.getBluetoothLeScanner();
+        if (scanner == null) {
+            Hub.pairStatus = "Turn Bluetooth on, then tap Pair again";
+            return;
+        }
+        Context app = a.getApplicationContext();
+        android.os.Handler main = new android.os.Handler(android.os.Looper.getMainLooper());
+        android.bluetooth.le.ScanCallback found = new android.bluetooth.le.ScanCallback() {
+            @Override
+            public void onScanResult(int type, android.bluetooth.le.ScanResult result) {
+                BluetoothDevice d = result.getDevice();
+                String name = result.getScanRecord() == null ? null : result.getScanRecord().getDeviceName();
+                if (name == null) name = d.getName();
+                if (!scanning || name == null || !name.toLowerCase(java.util.Locale.ROOT).contains("kawasaki")) return;
+                scanning = false;
+                main.removeCallbacksAndMessages(null);
+                scanner.stopScan(this);
+                bond(app, d, name);
+            }
+        };
+        scanning = true;
+        Hub.pairStatus = "Looking for the bike: ignition on, Rideology closed…";
+        scanner.startScan(null, new android.bluetooth.le.ScanSettings.Builder()
+                .setScanMode(android.bluetooth.le.ScanSettings.SCAN_MODE_LOW_LATENCY).build(), found);
+        main.postDelayed(() -> {
+            if (!scanning) return;
+            scanning = false;
+            scanner.stopScan(found);
+            Hub.pairStatus = "Bike not found: ignition on, Rideology force-stopped, then tap Pair again";
+            Logger.log("Pairing scan: no Kawasaki found");
+        }, 20_000);
     }
 
     private static void associate(Activity a, BluetoothDevice paired, boolean thenPair) {
         if (Build.VERSION.SDK_INT < 33) {
-            openBluetoothSettings(a);
+            scanAndPair(a);
             return;
         }
         AssociationRequest.Builder b = new AssociationRequest.Builder().setSingleDevice(false);
