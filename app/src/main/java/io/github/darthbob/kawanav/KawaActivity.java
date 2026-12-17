@@ -1120,6 +1120,8 @@ public abstract class KawaActivity extends Activity {
         List<String> need = new ArrayList<>();
         for (String p : new String[]{Manifest.permission.BLUETOOTH_CONNECT,
                 Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.POST_NOTIFICATIONS}) {
+            // Android 12 has no notification permission: asking for it is always "denied"
+            if (p.equals(Manifest.permission.POST_NOTIFICATIONS) && android.os.Build.VERSION.SDK_INT < 33) continue;
             if (checkSelfPermission(p) != PackageManager.PERMISSION_GRANTED) need.add(p);
         }
         return need;
