@@ -42,6 +42,22 @@ jobs:
           gradle-version: '9.6.0'
           cache-provider: basic
 
+      # ANav: sign with the permanent key from the repository secrets, so a new build installs over the
+      # old one. Without the secrets, the build uses a temporary debug key as before.
+      - name: Set up the signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANAV_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANAV_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "::warning::No signing secrets: this APK has a temporary key"
+            exit 0
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/anav.p12"
+          printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=anav\nkeyPassword=%s\n' \
+            "$RUNNER_TEMP/anav.p12" "$KEYSTORE_PASSWORD" "$KEYSTORE_PASSWORD" > keystore.properties
+          echo "Signing with the permanent ANav key"
+
       # Release is built unsigned (no keystore in CI); assembleRelease also runs lintVitalRelease.
       - name: Build, test and lint
         run: gradle assembleDebug assembleRelease testDebugUnitTest lintDebug
