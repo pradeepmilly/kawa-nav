@@ -4,6 +4,8 @@ Modified in December 2026 from [KawaNav](https://github.com/insomnium098/kawa-na
 
 Credits: ASAP Automations.
 
+**Say distance to destination** (Settings): in the helmet every 5 km of the route left, and at 1 km. The dash has no field for it.
+
 Type a place in **Where to?** on the home screen and tap **Navigate**: ANav connects and opens Google Maps already navigating.
 
 Android app that shows **Google Maps turn-by-turn directions** or the **upcoming curves of the road

@@ -28,6 +28,7 @@ public class MapsListener extends NotificationListenerService {
 
     private IconMemory icons;
     private CallAnnouncer caller;
+    private DistanceAnnouncer remaining;
     private String lastKey = "";
     private int navNotificationId = Integer.MIN_VALUE;
 
@@ -37,11 +38,13 @@ public class MapsListener extends NotificationListenerService {
         Logger.init(this);
         icons = new IconMemory(this);
         caller = new CallAnnouncer(this);
+        remaining = new DistanceAnnouncer(this);
     }
 
     @Override
     public void onDestroy() {
         caller.shutdown();
+        remaining.shutdown();
         super.onDestroy();
     }
 
@@ -130,6 +133,14 @@ public class MapsListener extends NotificationListenerService {
             how = hit.source + " + text";
         }
 
+        // Maps' second line holds the trip ("12 min · 5.2 km · 10:45"): the distance left, not the turn's
+        int left = -1;
+        for (String k : new String[]{Notification.EXTRA_TEXT, Notification.EXTRA_SUB_TEXT}) {
+            CharSequence cs = ex.getCharSequence(k);
+            if (cs != null && left < 0) left = MapsParser.parseDistance(cs.toString());
+        }
+        remaining.update(left);
+
         icons.collect(hash, icon, parsed, instruction);
         if (hit != null && parsed != KawaProtocol.TURN_NONE && hit.turn != parsed
                 && !MapsParser.isRoundabout(instruction)) {
@@ -174,6 +185,7 @@ public class MapsListener extends NotificationListenerService {
         caller.removed(sbn);
         if (MAPS.equals(sbn.getPackageName()) && sbn.getId() == navNotificationId) {
             Logger.log("Maps navigation ended");
+            remaining.reset();
             lastKey = "";
             setMaps(null);
         }

@@ -206,6 +206,7 @@ public final class Hub {
     /** With the speed camera warnings on: each camera also said in the helmet (off unless turned on). */
     public static final String KEY_CAMERA_VOICE = "camera_voice";
     public static final String KEY_CALL_VOICE = "call_voice";
+    public static final String KEY_DISTANCE_VOICE = "distance_voice";
     /** Spoken curve warnings only while a headset is connected (on unless turned off). */
     public static final String KEY_CURVE_SOUND_HEADSET = "curve_sound_headset";
 

@@ -431,6 +431,8 @@ public class SettingsActivity extends KawaActivity {
                 + "helmet when its warning comes (\"Speed camera ahead, limit 50\"), or with beeps a two-tone "
                 + "siren, nothing like a bend's beeps. Like the curve "
                 + "warnings, only through a headset unless that is switched off", Hub.KEY_CAMERA_VOICE, false));
+        addRow(c, switchRow("Say distance to destination", "In the helmet: every 5 km, and at 1 km",
+                Hub.KEY_DISTANCE_VOICE, false));
         addRow(c, switchRow("Say who is calling", "While ANav is running and a headset is connected, the "
                 + "caller's name is said in the helmet", Hub.KEY_CALL_VOICE, false));
         return c;
